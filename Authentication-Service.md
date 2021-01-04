@@ -4,7 +4,7 @@ Handles authentication and authorization part.
 
 Swagger-ui at ```hhtp://localhost:8080/auth/swagger-ui.html``` 
 
-Add the fillowing properties in AUTH-SERVICE.yml for config server
+Add the fillowing properties in AUTH-SERVICE for config server
 
 ```
 server.port = 8090
