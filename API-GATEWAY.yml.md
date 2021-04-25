@@ -1,32 +1,76 @@
-# API-GATEWAY.yml file for the authentication service configuration.
+# API-GATEWAY.yml file for the api gateway service configuration.
 
 ```
-server:
-  port: 8090
-
 eureka:
   client:
     register-with-eureka: true
     fetch-registry: true
     service-url:
-      defaultZone: http://localhost:8761/eureka/
-  instance:
-    hostname: localhost
+      defaultZone: http://localhost:8761/eureka
+    instance:
+      hostname: localhost
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: hystrix.stream
+
+hystrix:
+  command:
+    fallbackcmd:
+      execution:
+        isolation:
+          thread:
+            timeoutInMilliseconds: 5000
 
 spring:
-  data:
-    mongodb:
-      uri: your-mongo-db-uri
-      repositories:
-        enabled: true
+  cloud:
+    gateway:
+      httpclient:
+        connect-timeout: 2000
+        response-timeout: 5s
+      routes:
+        - id: course-service
+          uri: lb://COURSE-SERVICE
+          predicates:
+            - Path=/course/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: course-service
+                fallbackuri: forward:/courseFallback
 
-logging:
-  file:
-    name: your/desired/loggging/location
+        - id: user-service
+          uri: lb://USER-SERVICE
+          predicates:
+            - Path=/user/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: user-service
+                fallbackuri: forward:/userFallback
 
-springdoc:
-  swagger-ui:
-    path: /auth/swagger-ui.html
-  api-docs:
-    path: /auth/v3/api-docs
+        - id: user-course-service
+          uri: lb://USER-COURSE-SERVICE
+          predicates:
+            - Path=/user-course/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: user-course-service
+                fallbackuri: forward:/userCourseFallback
+
+        - id: auth-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/auth/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: auth-service
+                fallbackuri: forward:/authFallback
 ```
