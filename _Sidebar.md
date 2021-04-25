@@ -1,0 +1,10 @@
+# [Mentor On Demand](https://github.com/shubhamlatkar/mentor-on-demand-backend/wiki)
+
+1. [Authentication Service](https://github.com/shubhamlatkar/mentor-on-demand-backend/wiki/Authentication-Service)
+2. [Config git repo](https://github.com/shubhamlatkar/mentor-on-demand-backend/wiki/Config-git-repository)
+   1. [application.yml](https://github.com/shubhamlatkar/mentor-on-demand-backend/wiki/application.yml)
+   2. [API-GATEWAY.yml](https://github.com/shubhamlatkar/mentor-on-demand-backend/wiki/API-GATEWAY.yml)
+   3. [AUTH-SERVICE.yml](https://github.com/shubhamlatkar/mentor-on-demand-backend/wiki/AUTH-SERVICE.yml)
+   4. [COURSE-SERVICE.yml](https://github.com/shubhamlatkar/mentor-on-demand-backend/wiki/COURSE-SERVICE.yml)
+   5. [USER-COURSE-SERVICE.yml](https://github.com/shubhamlatkar/mentor-on-demand-backend/wiki/USER-COURSE-SERVICE.yml)
+   6. [ USER-SERVICE.yml](https://github.com/shubhamlatkar/mentor-on-demand-backend/wiki/USER-SERVICE.yml)
